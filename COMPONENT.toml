@@ -1,0 +1,7 @@
+[component]
+name = "psutil"
+category = "system"
+engine = "resource_monitoring"
+language = "Rust"
+stability = "stable"
+description = "SigmaOS system resource monitoring tool with CPU, memory, and disk information"
