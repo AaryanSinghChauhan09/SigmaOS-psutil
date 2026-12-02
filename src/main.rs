@@ -29,8 +29,10 @@ fn main() {
             println!("Cores: {}", info.cpu.cores);
         }
         Some("--mem") => {
-            println!("Memory: {} MB / {} MB ({:.1}%)",
-                     info.memory.used_mb, info.memory.total_mb, info.memory.usage_percent);
+            println!(
+                "Memory: {} MB / {} MB ({:.1}%)",
+                info.memory.used_mb, info.memory.total_mb, info.memory.usage_percent
+            );
         }
         Some("-h") | Some("--help") | None => {
             println!("{}", info.status_line());

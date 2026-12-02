@@ -41,7 +41,7 @@ impl CpuInfo {
     pub fn from_proc() -> Self {
         let cores = num_cpus::get() as u32;
         let usage_percent = Self::read_cpu_usage();
-        
+
         Self {
             usage_percent,
             cores,
@@ -50,23 +50,27 @@ impl CpuInfo {
 
     fn read_cpu_usage() -> f32 {
         let content = fs::read_to_string("/proc/stat").unwrap_or_default();
-        content.lines().next().and_then(|line| {
-            let parts: Vec<&str> = line.split_whitespace().collect();
-            if parts.len() > 4 {
-                let user: u64 = parts[1].parse().ok()?;
-                let nice: u64 = parts[2].parse().ok()?;
-                let system: u64 = parts[3].parse().ok()?;
-                let idle: u64 = parts[4].parse().ok()?;
-                let total = user + nice + system + idle;
-                if total > 0 {
-                    Some(100.0 * (total - idle) as f32 / total as f32)
+        content
+            .lines()
+            .next()
+            .and_then(|line| {
+                let parts: Vec<&str> = line.split_whitespace().collect();
+                if parts.len() > 4 {
+                    let user: u64 = parts[1].parse().ok()?;
+                    let nice: u64 = parts[2].parse().ok()?;
+                    let system: u64 = parts[3].parse().ok()?;
+                    let idle: u64 = parts[4].parse().ok()?;
+                    let total = user + nice + system + idle;
+                    if total > 0 {
+                        Some(100.0 * (total - idle) as f32 / total as f32)
+                    } else {
+                        Some(0.0)
+                    }
                 } else {
-                    Some(0.0)
+                    None
                 }
-            } else {
-                None
-            }
-        }).unwrap_or(0.0)
+            })
+            .unwrap_or(0.0)
     }
 }
 
@@ -76,7 +80,7 @@ impl MemoryInfo {
         let free_kb = Self::read_meminfo("MemFree").unwrap_or(0);
         let available_kb = Self::read_mem("MemAvailable").unwrap_or(free_kb);
         let used_kb = total_kb.saturating_sub(available_kb);
-        
+
         let total_mb = total_kb / 1024;
         let used_mb = used_kb / 1024;
         let free_mb = available_kb / 1024;
@@ -96,9 +100,10 @@ impl MemoryInfo {
 
     fn read_meminfo(key: &str) -> Option<u64> {
         let content = fs::read_to_string("/proc/meminfo").ok()?;
-        content.lines().find(|line| line.starts_with(key)).and_then(|line| {
-            line.split_whitespace().nth(1).and_then(|v| v.parse().ok())
-        })
+        content
+            .lines()
+            .find(|line| line.starts_with(key))
+            .and_then(|line| line.split_whitespace().nth(1).and_then(|v| v.parse().ok()))
     }
 
     fn read_mem(key: &str) -> Option<u64> {
@@ -129,16 +134,14 @@ impl SystemInfo {
         let memory = MemoryInfo::from_proc();
         let disk = vec![DiskInfo::from_path("/")];
 
-        Self {
-            cpu,
-            memory,
-            disk,
-        }
+        Self { cpu, memory, disk }
     }
 
     pub fn status_line(&self) -> String {
-        format!("cpu: {:.1}% | mem: {:.1}% | cores: {}",
-                self.cpu.usage_percent, self.memory.usage_percent, self.cpu.cores)
+        format!(
+            "cpu: {:.1}% | mem: {:.1}% | cores: {}",
+            self.cpu.usage_percent, self.memory.usage_percent, self.cpu.cores
+        )
     }
 }
 
