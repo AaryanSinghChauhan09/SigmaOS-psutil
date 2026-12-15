@@ -5,15 +5,16 @@ use sigmaos_psutil::SystemInfo;
 use std::env;
 use std::process::exit;
 
+const USAGE: &str = "sigmaos-psutil — SigmaOS system resource monitoring tool";
+
 fn usage() -> ! {
-    eprintln!("sigmaos-psutil — SigmaOS system resource monitoring tool");
-    eprintln!();
-    eprintln!("Usage:");
-    eprintln!("  sigmaos-psutil          Show system info");
-    eprintln!("  sigmaos-psutil --json   Show system info in JSON format");
-    eprintln!("  sigmaos-psutil --cpu    Show CPU info");
-    eprintln!("  sigmaos-psutil --mem    Show memory info");
-    exit(2);
+    eprintln!("{USAGE}");
+    std::process::exit(2);
+}
+
+fn help() -> ! {
+    println!("{USAGE}");
+    std::process::exit(0);
 }
 
 fn main() {
@@ -37,6 +38,6 @@ fn main() {
         Some("-h") | Some("--help") | None => {
             println!("{}", info.status_line());
         }
-        _ => usage(),
+        _ => help(),
     }
 }
