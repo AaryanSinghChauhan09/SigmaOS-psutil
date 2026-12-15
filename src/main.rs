@@ -3,7 +3,6 @@
 
 use sigmaos_psutil::SystemInfo;
 use std::env;
-use std::process::exit;
 
 const USAGE: &str = "sigmaos-psutil — SigmaOS system resource monitoring tool";
 
@@ -35,9 +34,8 @@ fn main() {
                 info.memory.used_mb, info.memory.total_mb, info.memory.usage_percent
             );
         }
-        Some("-h") | Some("--help") | None => {
-            println!("{}", info.status_line());
-        }
-        _ => help(),
+        Some("-h") | Some("--help") => help(),
+        None => println!("{}", info.status_line()),
+        _ => usage(),
     }
 }
