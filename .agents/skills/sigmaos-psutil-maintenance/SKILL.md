@@ -1,6 +1,6 @@
 ---
 name: sigmaos-psutil-maintenance
-description: Maintain SigmaOS-psutil (system): SigmaOS system resource monitoring tool with CPU, memory, and disk information
+description: "Maintain SigmaOS-psutil (system): SigmaOS system resource monitoring tool with CPU, memory, and disk information"
 ---
 
 # SigmaOS-psutil Maintenance & Parity Skill
