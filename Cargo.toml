@@ -3,7 +3,7 @@ name = "sigmaos-psutil"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS system resource monitoring tool"
+description = "SigmaOS system resource monitoring tool with CPU, memory, and disk information"
 
 [lib]
 name = "sigmaos_psutil"
