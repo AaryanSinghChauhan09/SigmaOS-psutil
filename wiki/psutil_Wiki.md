@@ -6,7 +6,7 @@ SigmaOS system resource monitoring tool with CPU, memory, and disk information
 
 SigmaOS-psutil is a SigmaOS component. **Language:** Rust · **Stability:** stable · **Category:** system
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-psutil`
 
 **Depends on:** (none)
 

@@ -6,5 +6,9 @@ language = "Rust"
 stability = "stable"
 description = "SigmaOS system resource monitoring tool with CPU, memory, and disk information"
 
+[contract]
+provides = ["sigmaos-psutil"]
+depends_on = []
+
 [maturity]
 status = "implemented"
