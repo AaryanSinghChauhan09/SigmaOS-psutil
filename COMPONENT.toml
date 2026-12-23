@@ -5,6 +5,7 @@ engine = "resource_monitoring"
 language = "rust"
 stability = "stable"
 description = "SigmaOS system resource monitoring tool with CPU, memory, and disk information"
+license = "GPL-3.0-or-later"
 
 [contract]
 provides = ["sigmaos-psutil"]
