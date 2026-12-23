@@ -11,4 +11,4 @@ provides = ["sigmaos-psutil"]
 depends_on = []
 
 [maturity]
-status = "implemented"
+status = "Implemented"
