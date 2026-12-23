@@ -1,6 +1,6 @@
 [component]
 name = "SigmaOS-psutil"
-category = "system"
+category = "System Utilities"
 engine = "resource_monitoring"
 language = "rust"
 stability = "stable"
