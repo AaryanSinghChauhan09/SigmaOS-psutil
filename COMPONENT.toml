@@ -1,5 +1,5 @@
 [component]
-name = "psutil"
+name = "SigmaOS-psutil"
 category = "system"
 engine = "resource_monitoring"
 language = "rust"
