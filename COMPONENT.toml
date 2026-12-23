@@ -2,7 +2,7 @@
 name = "psutil"
 category = "system"
 engine = "resource_monitoring"
-language = "Rust"
+language = "rust"
 stability = "stable"
 description = "SigmaOS system resource monitoring tool with CPU, memory, and disk information"
 
